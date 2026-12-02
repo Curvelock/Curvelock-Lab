@@ -72,6 +72,17 @@ in the manuscript package for the full record):
   - This is a purely presentational change: every number on the figure
     is identical to the v1.1 figure; only the verdict-stamp graphic and
     wording were removed.
+
+Paper 1 V2.2 editorial change (layout fix on the same branch/commit lineage
+as the V2.1 change above; see CHANGELOG_V2.2.md in the manuscript package):
+  - Fixed a vertical overlap between the right panel's title ("Net capture
+    by configuration...") and its threshold annotation ("All values below
+    the 2% ... threshold"), introduced by the V2.1 change above. Both are
+    now placed with axes-fraction (transAxes) coordinates and an explicit,
+    generous vertical gap, instead of mixing a pad-based `set_title` call
+    with a data-coordinate `text` annotation whose separation depended on
+    font metrics and the axes' data range.
+  - No data value, label, color, or scientific content changed from V2.1.
 """
 import csv
 import matplotlib.pyplot as plt
@@ -161,9 +172,17 @@ def make_figure(data_dir, out_dir, synthetic=False):
     axR.tick_params(length=0)
     for spine in axR.spines.values():
         spine.set_visible(False)
-    axR.set_title("Net capture by configuration (original robustness subset)", fontsize=8.5, pad=10)
-    axR.text(1.0, 3.18, "All values below the 2% ($f_{\\min}=0.02$) operational threshold",
-              ha="center", va="bottom", fontsize=6.8, color="0.25")
+    # V2.2 layout fix: the panel title and the threshold annotation previously
+    # overlapped (a fixed-point `pad` title mixed with a data-coordinate text
+    # annotation placed too close above it). Both are now placed in
+    # axes-fraction coordinates with a generous, explicit vertical gap between
+    # them, so the gap is independent of the data ylim and font metrics.
+    axR.text(0.5, 1.26, "Net capture by configuration (original robustness subset)",
+              ha="center", va="bottom", fontsize=8.5, color="black",
+              transform=axR.transAxes)
+    axR.text(0.5, 1.06, "All values below the 2% ($f_{\\min}=0.02$) operational threshold",
+              ha="center", va="bottom", fontsize=6.8, color="0.25",
+              transform=axR.transAxes)
 
     CELL_FILL = "#E7EEF5"     # neutral light blue-gray -- no pass/fail color coding
     CELL_EDGE = "#4A5A66"     # neutral dark slate border
