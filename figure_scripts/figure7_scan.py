@@ -53,6 +53,25 @@ v1.1 / addendum changes (readability only, no scientific content change):
     panel (every cell here is the same status), and the square/W0=0.90
     cell is explicitly labeled "(baseline)" rather than carrying an
     unexplained different border.
+
+Paper 1 V2.1 editorial change (figure-engineering pass, scoped to this
+file only; see CHANGELOG_V2.1.md and FIGURE_REGENERATION_REPORT_V2.1.md
+in the manuscript package for the full record):
+  - Removed the pass/fail verdict-stamp styling from both panels: the
+    legend title no longer reads "(all REJECTED)", and the right panel's
+    per-cell "REJECTED" label and salmon/red fill are replaced with a
+    neutral quantitative presentation (plain net-capture percentage,
+    explicit "(< 2% threshold)" annotation, neutral fill color).
+  - No data value, run_id, gate status, or scientific interpretation was
+    changed. scan_summary.csv is read exactly as before; the same
+    validation checks (7 rows, 6 robustness members, all status ==
+    "REJECTED" in the source data) still run before plotting -- only the
+    rendering of that already-published information changed. The
+    underlying six net-capture values and the 2% operational threshold
+    are unchanged and are still the only numbers this figure displays.
+  - This is a purely presentational change: every number on the figure
+    is identical to the v1.1 figure; only the verdict-stamp graphic and
+    wording were removed.
 """
 import csv
 import matplotlib.pyplot as plt
@@ -114,7 +133,7 @@ def make_figure(data_dir, out_dir, synthetic=False):
     handles = [plt.Line2D([0], [0], marker=PROFILE_STYLE[p]["marker"], color=PROFILE_STYLE[p]["color"],
                             mfc="none", mec=PROFILE_STYLE[p]["color"], mew=1.6, lw=0, ms=8,
                             label=PROFILE_LABEL[p]) for p in ["square", "tanh", "sech2"]]
-    axL.legend(handles=handles, title="profile (all REJECTED)", loc="upper center",
+    axL.legend(handles=handles, title="profile (all below 2% threshold)", loc="upper center",
                 bbox_to_anchor=(0.5, 1.30), ncol=3, frameon=True, fontsize=7.5,
                 title_fontsize=7.5, handletextpad=0.3, columnspacing=0.9, borderaxespad=0.3)
 
@@ -142,10 +161,12 @@ def make_figure(data_dir, out_dir, synthetic=False):
     axR.tick_params(length=0)
     for spine in axR.spines.values():
         spine.set_visible(False)
-    axR.set_title("Per-run status (original robustness subset)", fontsize=8.5, pad=10)
+    axR.set_title("Net capture by configuration (original robustness subset)", fontsize=8.5, pad=10)
+    axR.text(1.0, 3.18, "All values below the 2% ($f_{\\min}=0.02$) operational threshold",
+              ha="center", va="bottom", fontsize=6.8, color="0.25")
 
-    REJECTED_FILL = "#F5CFC9"     # salmon -- never green, per the addendum
-    REJECTED_EDGE = "#8B1A1A"     # dark red border
+    CELL_FILL = "#E7EEF5"     # neutral light blue-gray -- no pass/fail color coding
+    CELL_EDGE = "#4A5A66"     # neutral dark slate border
 
     for i, prof in enumerate(row_order):
         for j, w0s in enumerate(col_order):
@@ -153,13 +174,13 @@ def make_figure(data_dir, out_dir, synthetic=False):
             pct = float(r["net_f_cap"]) * 100
             x0, y0 = j, 2 - i
             axR.add_patch(mpatches.Rectangle((x0 + 0.05, y0 + 0.05), 0.9, 0.9,
-                                               facecolor=REJECTED_FILL, edgecolor=REJECTED_EDGE,
+                                               facecolor=CELL_FILL, edgecolor=CELL_EDGE,
                                                lw=1.4, zorder=2))
-            label = f"REJECTED\n{pct:.3f}%"
+            label = f"{pct:.3f}%\n(< 2% threshold)"
             if prof == "square" and w0s == "0.9":
                 label += "\n(baseline)"
             axR.text(x0 + 0.5, y0 + 0.5, label, ha="center", va="center",
-                      fontsize=7.3, color="#5A0F0F", zorder=3, linespacing=1.4)
+                      fontsize=7.3, color="#1F2E38", zorder=3, linespacing=1.4)
 
     return cs.save_figure(fig, "figure7_scan", out_dir,
                           source_data=[f"{DATA}/scan_summary.csv"],
