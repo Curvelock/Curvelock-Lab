@@ -15,6 +15,10 @@ The study asks whether a prescribed inward-curvature well can support localized 
 | [LICENSE](LICENSE) | MIT license |
 | [verification/R9V_summary.md](verification/R9V_summary.md) | Verification findings, acceptance gates and limitations |
 | [verification/R9V_results.csv](verification/R9V_results.csv) | Extracted run-level numerical results, including reused reference rows |
+| [verification/T3EXT_summary.md](verification/T3EXT_summary.md) | Fourth grid-refinement point (Δr=0.00625), subsequent to and separate from R9-V |
+| [verification/T3EXT_results.csv](verification/T3EXT_results.csv) | T3-EXT run-level numerical result, same schema as `R9V_results.csv` |
+| [verification/T3EXT_dr00625/](verification/T3EXT_dr00625/) | Original recorded run output (metadata, time series, config, log) for the T3-EXT point |
+| [verification/GRID_CONVERGENCE_V2.1.md](verification/GRID_CONVERGENCE_V2.1.md) | Full grid-convergence derivation and interpretation across all four T3/T3-EXT points |
 | [figure_scripts/](figure_scripts/) | Integrated Python generators for Paper 1 Figures 1–7 |
 | [data/](data/) | Original publication figure-source inputs; separate from R9-V |
 
@@ -228,10 +232,26 @@ python curvature_well_capture_v0.3.py selftest --scratch selftest_scratch
 | R9-V C1 configurations, net capture | 0.2334–0.2881% |
 | R9-V C1 fundamental share of captured energy | 96.30–97.71% |
 | Operational H2 capture threshold | 2% of incident energy |
+| T3-EXT: fourth grid-refinement point (Δr=0.00625), net capture — *subsequent to R9-V, see below* | 0.29373% |
 
-**H1 supported:** localized bound modes exist within the prescribed-well model. **Dynamic capture supported at finite time:** weak nonlinear modal occupation occurs in the tested regime; most of the small captured fraction resides in the fundamental mode. **H2 rejected:** robust capture at the original 2% threshold is not supported by the tested configurations. A large share *of captured energy* is not a large fraction *of incident energy*. No claim of indefinite stability or experimental verification is made.
+**H1 supported:** localized bound modes exist within the prescribed-well model. **Dynamic capture supported at finite time:** weak nonlinear modal occupation occurs in the tested regime; most of the small captured fraction resides in the fundamental mode. **H2 rejected:** robust capture at the original 2% threshold is not supported by the tested configurations, at every resolution tested including T3-EXT. A large share *of captured energy* is not a large fraction *of incident energy*. No claim of indefinite stability or experimental verification is made.
 
-See [R9-V verification summary](verification/R9V_summary.md) for the limitations, acceptance decisions and definitions.
+See [R9-V verification summary](verification/R9V_summary.md) for the limitations, acceptance decisions and definitions, and [T3-EXT summary](verification/T3EXT_summary.md) for the fourth grid-refinement point and why it does **not** establish continuum/asymptotic convergence of the net-capture fraction.
+
+## Releases
+
+| Tag | Scope |
+| --- | --- |
+| [`v0.3.0-r9v`](https://github.com/Curvelock/Curvelock-Lab/releases/tag/v0.3.0-r9v) | Immutable snapshot of the frozen solver as used for the R9-V verification campaign. Unchanged by any later release. |
+| [`v1.0.0-paper1`](https://github.com/Curvelock/Curvelock-Lab/releases/tag/v1.0.0-paper1) | Original publication release — solver, original figure-source data, and the original seven-figure set as published. Unchanged by any later release. |
+| [`v2.0.0-paper1`](https://github.com/Curvelock/Curvelock-Lab/releases/tag/v2.0.0-paper1) | Reproducible research package V2. Adds two things on top of `v1.0.0-paper1`, both scoped and disclosed below; it does **not** supersede, overwrite, or move either historical tag. |
+
+**What changed in `v2.0.0-paper1`, precisely:**
+
+1. **Figure 7 (`figure_scripts/figure7_scan.py`, `figures_output/figure7_scan.pdf`) was regenerated, twice, for presentation only.** The first regeneration removed baked-in pass/fail "REJECTED" verdict stamps in favor of a neutral quantitative presentation of the same six already-published values. The second fixed a vertical text-overlap defect the first regeneration introduced (the panel title and threshold annotation overlapped). **Neither change altered any data value, run ID, gate status, marker, label, or scientific interpretation.** The same six net-capture percentages and the 2% threshold are displayed in both the original and regenerated figure. Full diff history: PR [#1](https://github.com/Curvelock/Curvelock-Lab/pull/1), commits `8b409b5`, `fd5361e`, `ea09810` (the third is a `.gitignore` hygiene commit, no content change).
+2. **A fourth grid-refinement point (Δr=0.00625) was added as a new, separate verification record** (`verification/T3EXT_summary.md`, `verification/T3EXT_results.csv`, `verification/T3EXT_dr00625/`), extending — but not replacing or modifying — the R9-V campaign's own three-point T3 sequence. This fourth point strengthens the H2-rejection finding (rejected at all four tested resolutions, now spanning an 8× range in Δr) but **does not establish asymptotic or continuum convergence** of the net-capture fraction: the apparent convergence order drops from ≈1.89 to ≈1.05 between the coarser and finer halves of the four-point sequence, so the previously-considered Richardson-extrapolated continuum estimate (≈0.292%) is withdrawn, not confirmed. See `verification/GRID_CONVERGENCE_V2.1.md` for the full derivation.
+
+**Unchanged in `v2.0.0-paper1`:** the frozen solver (`curvature_well_capture_v0.3.py`, SHA-256 `036dde53b227729fd20eb41e6ab82b6020828bf26a184e3f012cc28e45282491`), the original publication figure-source data (`data/`), the R9-V verification record (`verification/R9V_summary.md`, `verification/R9V_results.csv`), and every numerical result, gate decision, and hypothesis verdict (H1/H2) reported anywhere in this repository prior to this release.
 
 ## Citation and license
 

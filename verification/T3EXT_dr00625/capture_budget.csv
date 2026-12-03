@@ -1,0 +1,2 @@
+run_id,profile,W0,a,lambda_chi,amplitude,packet_kind,k0,sigma,is_control,is_linear_null,f_cap_init,f_cap_final,net_f_cap,f_esc_final,f_res_final,closure_abs,cons_err_max,seed_clean,numerics_valid,radiation_cleared,budget_closed,capture_gate,status
+t3_dr_0.00625,square,0.9,5,1,0.2,chi_carrier,3.5,2,True,False,2.83199183972e-36,0.00293733464598,0.00293733464598,0.996561719872,0.000516097498972,0.000500945481678,6.13127343271e-05,True,True,True,True,False,REJECTED

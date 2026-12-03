@@ -1,0 +1,128 @@
+{
+  "run_id": "t3_dr_0.00625",
+  "code_version": "0.3.0",
+  "created_at": "2026-12-02T11:58:51.557915+00:00",
+  "m0": 1.0,
+  "in_robustness_set": false,
+  "is_control": true,
+  "profile": "square",
+  "W0": 0.9,
+  "a": 5,
+  "Delta": 0.5,
+  "lambda_chi": 1,
+  "is_linear_null": false,
+  "packet": {
+    "kind": "chi_carrier",
+    "amplitude": 0.2,
+    "r0": 55,
+    "sigma": 2,
+    "orthogonalized": true,
+    "k0": 3.5,
+    "omega0": 3.640054944640259,
+    "v_group": 0.9615239476408232,
+    "k0_sigma": 7.0,
+    "points_per_wavelength": 287.23132832820966
+  },
+  "grid": {
+    "r_max": 100,
+    "dr": 0.00625,
+    "cfl": 0.2,
+    "t_end": 400
+  },
+  "sponge": {
+    "start_frac": 0.75,
+    "strength": 3
+  },
+  "gates": {
+    "eps_lin": 0.002,
+    "f_min": 0.02,
+    "eps_res": 0.01,
+    "eps_budget": 0.01,
+    "rtol": 0.3
+  },
+  "modes": [
+    {
+      "n": 1,
+      "omega2": 0.36403364035007896,
+      "kappa": 0.7974749899839625,
+      "box_affected": false,
+      "n_nodes": 0
+    },
+    {
+      "n": 2,
+      "omega2": 0.9992563313603977,
+      "kappa": 0.02727028858670716,
+      "box_affected": true,
+      "n_nodes": 1
+    }
+  ],
+  "outcomes": {
+    "f_cap_init": 2.8319918397192023e-36,
+    "f_cap_final": 0.0029373346459803003,
+    "net_f_cap": 0.0029373346459803003,
+    "f_esc_final": 0.9965617198723421,
+    "f_res_final": 0.0005160974989717288,
+    "closure_abs": 0.0005009454816775616,
+    "cons_err_max": 6.131273432707546e-05,
+    "radiation_cleared": true,
+    "budget_closed": true,
+    "t_clear": 176.96160267111767,
+    "analysis_window": [
+      375.29215358931503,
+      400.0000000000062
+    ],
+    "halted": false,
+    "halt_reason": "",
+    "window_mode_statistics": {
+      "n_real_modes": 2,
+      "dominant_mode_final_window": "mode_1",
+      "mode_fractions_final_window_median": {
+        "mode_1": 0.002822313078740066,
+        "mode_2": 0.00011556744983387616
+      },
+      "mode_fraction_of_captured_final_window": {
+        "mode_1": 0.9608415175309903,
+        "mode_2": 0.03934432530254206
+      },
+      "mode_fraction_std_over_mean_final_window": {
+        "mode_1": 0.17168985214696791,
+        "mode_2": 0.17338737647720553
+      },
+      "denominator_note": "E_in recovered from f_cap identity (E_in = sum E_mode / f_cap); consistent with the evolution denominator |E_box(0)|"
+    },
+    "seed_clean": true,
+    "numerics_valid": true,
+    "null_floor_max": null,
+    "status": "REJECTED"
+  },
+  "provenance": {
+    "code_version": "0.3.0",
+    "config_path": "config_dr00625.json",
+    "config_sha256": "18045f186fbfa11f15554091708e508c54151941998914d8f288833bc14e70f0",
+    "seed_hash": "fb9167601e73f812af58e68b956bd907ada90e13582ecd5c691204f84a9e2918",
+    "numpy_version": "2.5.3",
+    "scipy_version": "1.18.1",
+    "python_version": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "wall_time_s": 1603.6682827472687,
+    "created_at": "2026-12-02T11:58:51.557915+00:00",
+    "overlap_records": [
+      {
+        "n": 1,
+        "c_proj_removed": 3.434574543414539e-22,
+        "cdot_proj_removed": 1.597935293802953e-22
+      },
+      {
+        "n": 2,
+        "c_proj_removed": -9.913618382328428e-06,
+        "cdot_proj_removed": -5.770584047561881e-07
+      }
+    ],
+    "carrier_guards": {
+      "k_edge": 1.85,
+      "v_g_edge": 0.8797065135761271,
+      "clearance_path_L": 130.0,
+      "t_end_required": 221.66483593181366
+    }
+  }
+}

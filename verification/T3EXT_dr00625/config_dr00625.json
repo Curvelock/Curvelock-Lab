@@ -1,0 +1,33 @@
+{
+  "baseline": {
+    "profile": "square",
+    "W0": 0.9,
+    "a": 5,
+    "Delta": 0.5,
+    "lambda_chi": 1,
+    "amp": 0.2,
+    "r0_packet": 55,
+    "packet_width": 2,
+    "packet_kind": "chi_carrier",
+    "k0": 3.5,
+    "orthogonalize": true,
+    "r_max": 100,
+    "dr": 0.05,
+    "cfl": 0.2,
+    "t_end": 400,
+    "n_out": 600,
+    "n_snapshots": 81,
+    "sponge_start_frac": 0.75,
+    "sponge_strength": 3,
+    "field_r_stride": 4,
+    "field_n_snapshots": 80,
+    "run_id": "baseline",
+    "in_robustness_set": false
+  },
+  "scan": { "runs": [] },
+  "controls": {
+    "runs": [
+      { "run_id": "t3_dr_0.00625", "dr": 0.00625 }
+    ]
+  }
+}

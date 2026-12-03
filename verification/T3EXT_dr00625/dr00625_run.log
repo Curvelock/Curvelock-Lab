@@ -1,0 +1,6 @@
+  carrier guards OK: k0*sigma=7.00, pts/lambda=287.2, v_g=0.962, t_end 400 >= 222 required
+  seed: f_cap_init = 2.832e-36 (eps_lin = 0.002) -> clean
+  run t3_dr_0.00625: status=REJECTED net_f_cap=2.9373e-03 closure=5.01e-04 cons_err=6.13e-05
+controls: completed 1 runs.
+adjudicate: 1 runs -> capture_budget.csv; 0 scan rows -> scan_summary.csv; H2 (subset of 0) = H2_INCONCLUSIVE [no robustness subset rows]
+done.
