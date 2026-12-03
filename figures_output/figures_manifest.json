@@ -1,0 +1,25 @@
+[
+  {
+    "figure": "figure7_scan",
+    "files": [
+      "figure7_scan.pdf",
+      "figure7_scan.png"
+    ],
+    "source_data": [
+      "data/scan_summary.csv"
+    ],
+    "source_sha256": {
+      "data/scan_summary.csv": "79506fae4d02e843bea15fea19a28a0c559fdf8b7527a8ca751c3125e19db71b"
+    },
+    "run_ids": [
+      "rob_sech2_W0p85",
+      "rob_sech2_W0p9",
+      "rob_square_W0p85",
+      "rob_square_W0p9",
+      "rob_tanh_W0p85",
+      "rob_tanh_W0p9"
+    ],
+    "figure_package_version": "1.2-integrated",
+    "synthetic": false
+  }
+]
